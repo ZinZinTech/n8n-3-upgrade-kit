@@ -1,0 +1,10 @@
+# Secrets and data: never commit these
+.env
+.env.bak
+backups/
+files/
+docker-compose.override.yml
+
+# OS and editor files
+.DS_Store
+*.swp

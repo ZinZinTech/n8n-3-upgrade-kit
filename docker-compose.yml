@@ -1,0 +1,51 @@
+# n8n + Postgres, self-hosted with Docker Compose.
+# Tested on 1 Dec 2026: n8n 2.45.4 -> 2.49.9 -> 3.4.1 (ZinZinTech | AI Automation, video "n8n 3.0 Is Out").
+#
+# - The n8n version lives in .env (N8N_VERSION). Never use "latest": since 1 Dec 2026 it means 3.x.
+# - Already running n8n? Keep your own Postgres image tag. Changing the Postgres major version
+#   needs a dump and restore. (n8n supports Postgres 17+, and 16 on "compatibility support".)
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_DB=${POSTGRES_DB}
+    volumes:
+      - db_storage:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h localhost -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  n8n:
+    image: n8nio/n8n:${N8N_VERSION}
+    restart: unless-stopped
+    ports:
+      - "${N8N_PORT:-5678}:5678"
+    environment:
+      - DB_TYPE=postgresdb
+      - DB_POSTGRESDB_HOST=postgres
+      - DB_POSTGRESDB_PORT=5432
+      - DB_POSTGRESDB_DATABASE=${POSTGRES_DB}
+      - DB_POSTGRESDB_USER=${POSTGRES_USER}
+      - DB_POSTGRESDB_PASSWORD=${POSTGRES_PASSWORD}
+      - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY}
+      - GENERIC_TIMEZONE=${GENERIC_TIMEZONE}
+      - TZ=${GENERIC_TIMEZONE}
+      - N8N_RESTRICT_FILE_ACCESS_TO=/files
+      - N8N_DIAGNOSTICS_ENABLED=false
+      # 3.0 stops Code nodes after 60 s (2.x: 300 s). Keep 300 if a Code node can run longer than a minute.
+      - N8N_RUNNERS_TASK_TIMEOUT=300
+    volumes:
+      - n8n_storage:/home/node/.n8n
+      - ./files:/files
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  db_storage:
+  n8n_storage:
