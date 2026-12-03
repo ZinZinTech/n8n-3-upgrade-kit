@@ -1,7 +1,7 @@
 # n8n 3.0 upgrade checklist (self-hosted, Docker)
 
 Tested on 1 Dec 2026 on a test n8n with 8 sample workflows: 2.45.4 → 2.49.9 → 3.4.1, Docker Compose with Postgres 16.
-Video: "n8n 3.0 Is Out: Upgrade Self-Hosted n8n Without Breaking It" on [ZinZinTech | AI Automation](https://www.youtube.com/@ZinZinTechNL). Scripts and setup: [README](README.md).
+Video: [n8n 3.0 Is Out: Upgrade Self-Hosted n8n Without Breaking It](https://www.youtube.com/watch?v=h1q-BDv_kTU) on ZinZinTech | AI Automation. Scripts and setup: [README](README.md).
 
 ## Facts as of 1 Dec 2026
 - Docker Hub: `n8nio/n8n:latest` and `:stable` = **3.4.1**, `:beta` = 3.5.0. A `pull` with `latest` (or no tag) moves you to 3.x.

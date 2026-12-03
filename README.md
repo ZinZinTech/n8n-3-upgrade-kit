@@ -3,6 +3,7 @@
 [![CI](https://github.com/ZinZinTech/n8n-3-upgrade-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/ZinZinTech/n8n-3-upgrade-kit/actions/workflows/ci.yml)
 [![Tested on n8n 2.49.9 → 3.4.1](https://img.shields.io/badge/tested%20on-n8n%202.49.9%20%E2%86%92%203.4.1-EA4B71)](CHECKLIST.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-5FB069)](LICENSE)
+[![Watch the video](https://img.shields.io/badge/YouTube-watch%20the%20video-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/watch?v=h1q-BDv_kTU)
 
 Upgrade a self-hosted n8n (Docker Compose + Postgres) to 3.0 without breaking it: a pinned Compose setup, scripts to back up, test the upgrade on a copy and roll back, and the step-by-step checklist they were tested with.
 
@@ -71,7 +72,7 @@ The details, the commands and what broke at each step are in [`CHECKLIST.md`](CH
 
 ## Video
 
-The full walkthrough is on the YouTube channel [ZinZinTech | AI Automation](https://www.youtube.com/@ZinZinTechNL): "n8n 3.0 Is Out: Upgrade Self-Hosted n8n Without Breaking It".
+Watch the full walkthrough (9 min): [n8n 3.0 Is Out: Upgrade Self-Hosted n8n Without Breaking It](https://www.youtube.com/watch?v=h1q-BDv_kTU), on the YouTube channel [ZinZinTech | AI Automation](https://www.youtube.com/@ZinZinTechNL).
 
 ## Contributing
 
